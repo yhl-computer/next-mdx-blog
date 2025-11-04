@@ -39,6 +39,7 @@ export default function RootLayout({
 
 function Footer() {
   const links = [
+    { name: 'tags', url: '/tags' },
     { name: '@johnsmith', url: 'https://x.com/johnsmith' },
     { name: 'youtube', url: 'https://www.youtube.com/@johnsmith' },
     { name: 'linkedin', url: 'https://www.linkedin.com/in/johnsmith' },
@@ -46,20 +47,20 @@ function Footer() {
   ];
 
   return (
-    <footer className="mt-12 text-center">
-      <div className="flex justify-center space-x-4 tracking-tight">
-        {links.map((link) => (
-          <a
-            key={link.name}
-            href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-400 dark:text-gray-500 hover:text-blue-500 transition-colors duration-200"
-          >
-            {link.name}
-          </a>
-        ))}
-      </div>
-    </footer>
-  );
-}
+      <footer className="mt-12 text-center">
+        <div className="flex justify-center space-x-4 tracking-tight">
+          {links.map((link) => (
+            <a
+              key={link.name}
+              href={link.url}
+              target={link.url.startsWith('http') ? '_blank' : '_self'}
+              rel={link.url.startsWith('http') ? 'noopener noreferrer' : ''}
+              className="text-gray-400 dark:text-gray-500 hover:text-blue-500 transition-colors duration-200"
+            >
+              {link.name}
+            </a>
+          ))}
+        </div>
+      </footer>
+    );
+  }
