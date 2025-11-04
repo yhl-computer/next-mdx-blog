@@ -1,6 +1,11 @@
 import React, { ComponentPropsWithoutRef } from 'react';
 import Link from 'next/link';
 import { highlight } from 'sugar-high';
+import PostMeta from './app/components/PostMeta';
+
+interface PostMetaProps {
+  tags: string[];
+}
 
 type HeadingProps = ComponentPropsWithoutRef<'h1'>;
 type ParagraphProps = ComponentPropsWithoutRef<'p'>;
@@ -13,6 +18,7 @@ const components = {
   h1: (props: HeadingProps) => (
     <h1 className="font-medium pt-12 mb-0" {...props} />
   ),
+  PostMeta: ({ tags }: PostMetaProps) => <PostMeta tags={tags} />,
   h2: (props: HeadingProps) => (
     <h2
       className="text-gray-800 dark:text-zinc-200 font-medium mt-8 mb-3"
