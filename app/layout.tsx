@@ -2,6 +2,7 @@ import './globals.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
+import TableOfContents from './components/TableOfContents';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -26,8 +27,15 @@ export default function RootLayout({
     <html lang="en" className={`${inter.className}`}>
       <body className="antialiased tracking-tight">
         <div className="min-h-screen flex flex-col justify-between pt-0 md:pt-8 p-8 dark:bg-zinc-950 bg-white text-gray-900 dark:text-zinc-200">
-          <main className="max-w-[60ch] mx-auto w-full space-y-6">
-            {children}
+          <main className="max-w-[100ch] mx-auto w-full">
+            <div className="flex flex-col md:flex-row gap-8">
+              <div className="flex-1 space-y-6">
+                {children}
+              </div>
+              <aside className="hidden md:block w-64 flex-shrink-0">
+                <TableOfContents />
+              </aside>
+            </div>
           </main>
           <Footer />
           <Analytics />
